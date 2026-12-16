@@ -1,0 +1,34 @@
+{
+  "name": "darwaza",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Darwaza: a small housing-society app (sign-up, sign-in, dues, guest passes).",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24.12.0 <25"
+  },
+  "workspaces": [
+    "apps/darwaza-api",
+    "apps/darwaza-web"
+  ],
+  "scripts": {
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "eslint .",
+    "test": "npm run test --workspaces --if-present",
+    "check": "npm run typecheck && npm run lint && npm test",
+    "local": "npm run local -w @darwaza/api",
+    "dev": "npm run dev -w @darwaza/web",
+    "build": "npm run build -w @darwaza/web"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/node": "24.19.4",
+    "eslint": "10.16.0",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.74.0"
+  },
+  "overrides": {
+    "@aws-sdk/util-dynamodb": "3.996.9"
+  }
+}

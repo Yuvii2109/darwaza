@@ -1,0 +1,18 @@
+/* Page-level rules for the standalone entry (main.tsx) only. */
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: #f4f6f7;
+}
+
+#root {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+#root > .darwaza {
+  min-height: 100vh;
+  min-height: 100dvh;
+}

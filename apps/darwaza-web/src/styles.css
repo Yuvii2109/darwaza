@@ -1,0 +1,379 @@
+/*
+ * Darwaza styles. Plain CSS, mobile first. Every rule is scoped under .darwaza
+ * (the App's root element), so the styles never reach a host page.
+ * Colour pairs meet WCAG AA: body text 15:1, muted text 7.5:1, primary on white 7.5:1.
+ */
+
+.darwaza {
+  --dz-bg: #f4f6f7;
+  --dz-surface: #ffffff;
+  --dz-text: #1a1f24;
+  --dz-muted: #4b5563;
+  --dz-border: #d5dade;
+  --dz-border-strong: #6b7280;
+  --dz-primary: #0b5f57;
+  --dz-primary-hover: #074841;
+  --dz-primary-soft: #e2f0ee;
+  --dz-on-primary: #ffffff;
+  --dz-focus: #1d4ed8;
+  --dz-error: #a4161a;
+  --dz-error-bg: #fdecec;
+  --dz-success: #0f5132;
+  --dz-success-bg: #e5f4eb;
+  --dz-banner-text: #463800;
+  --dz-banner-bg: #fff5d1;
+  --dz-banner-border: #e8d37f;
+  --dz-radius: 10px;
+
+  box-sizing: border-box;
+  min-height: 100%;
+  background: var(--dz-bg);
+  color: var(--dz-text);
+  color-scheme: light;
+  font-family:
+    system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'Noto Sans Devanagari', 'Helvetica Neue', Arial,
+    sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+.darwaza *,
+.darwaza *::before,
+.darwaza *::after {
+  box-sizing: inherit;
+}
+
+/* Focus: always visible for keyboard users. */
+.darwaza :focus-visible {
+  outline: 3px solid var(--dz-focus);
+  outline-offset: 2px;
+}
+
+/* Headings take focus after navigation (programmatic only); no ring needed there. */
+.darwaza .title:focus {
+  outline: none;
+}
+
+/* Header */
+.darwaza .header {
+  background: var(--dz-primary);
+  color: var(--dz-on-primary);
+}
+
+.darwaza .header-inner {
+  display: flex;
+  align-items: center;
+  max-width: 40rem;
+  min-height: 3.5rem;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.darwaza .brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--dz-on-primary);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+}
+
+.darwaza .brand:focus-visible {
+  outline-color: var(--dz-on-primary);
+}
+
+/* Layout */
+.darwaza .main {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 1.25rem 1rem 3rem;
+}
+
+.darwaza .screen {
+  display: grid;
+  gap: 1rem;
+}
+
+.darwaza .slot {
+  margin-top: 1.5rem;
+}
+
+/* Text */
+.darwaza h1,
+.darwaza h2,
+.darwaza p {
+  margin: 0;
+}
+
+.darwaza h1 {
+  font-size: 1.75rem;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.darwaza h2 {
+  font-size: 1.125rem;
+  line-height: 1.3;
+}
+
+.darwaza .lead {
+  color: var(--dz-muted);
+  font-size: 1.1875rem;
+}
+
+.darwaza .muted {
+  color: var(--dz-muted);
+}
+
+.darwaza a {
+  color: var(--dz-primary);
+  text-underline-offset: 2px;
+}
+
+.darwaza a:hover {
+  color: var(--dz-primary-hover);
+}
+
+.darwaza .link {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  min-height: 44px;
+  font-weight: 600;
+}
+
+/* A decorative arrow: not underlined, not read aloud (empty alt text where supported). */
+.darwaza .back::before {
+  content: '\2190';
+  content: '\2190' / '';
+  display: inline-block;
+  margin-right: 0.375rem;
+  text-decoration: none;
+}
+
+/* Cards */
+.darwaza .card {
+  display: grid;
+  gap: 1rem;
+  padding: 1.25rem;
+  background: var(--dz-surface);
+  border: 1px solid var(--dz-border);
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgb(16 24 40 / 0.06);
+}
+
+/* Forms */
+.darwaza .field {
+  display: grid;
+  gap: 0.375rem;
+}
+
+.darwaza label {
+  font-weight: 600;
+}
+
+.darwaza input,
+.darwaza select {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.5rem 0.75rem;
+  color: inherit;
+  font: inherit;
+  background: var(--dz-surface);
+  border: 1px solid var(--dz-border-strong);
+  border-radius: 8px;
+}
+
+.darwaza select {
+  cursor: pointer;
+}
+
+.darwaza .hint {
+  color: var(--dz-muted);
+  font-size: 1rem;
+}
+
+/* Amount box with a currency prefix. */
+.darwaza .affix {
+  display: flex;
+  align-items: stretch;
+  background: var(--dz-surface);
+  border: 1px solid var(--dz-border-strong);
+  border-radius: 8px;
+}
+
+.darwaza .affix:focus-within {
+  outline: 3px solid var(--dz-focus);
+  outline-offset: 2px;
+}
+
+.darwaza .affix-text {
+  display: flex;
+  align-items: center;
+  padding: 0 0.75rem;
+  color: var(--dz-muted);
+  border-right: 1px solid var(--dz-border);
+}
+
+.darwaza .affix input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  border-radius: 0 8px 8px 0;
+}
+
+.darwaza .affix input:focus-visible {
+  outline: none;
+}
+
+/* Buttons (also used on links) */
+.darwaza .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 48px;
+  padding: 0.625rem 1.25rem;
+  color: var(--dz-on-primary);
+  font: inherit;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  background: var(--dz-primary);
+  border: 2px solid var(--dz-primary);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.darwaza .btn:hover {
+  color: var(--dz-on-primary);
+  background: var(--dz-primary-hover);
+  border-color: var(--dz-primary-hover);
+}
+
+.darwaza .btn-secondary {
+  color: var(--dz-primary);
+  background: var(--dz-surface);
+}
+
+.darwaza .btn-secondary:hover {
+  color: var(--dz-primary-hover);
+  background: var(--dz-primary-soft);
+}
+
+.darwaza .btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.darwaza .actions {
+  display: grid;
+  gap: 0.75rem;
+}
+
+/*
+ * Live regions stay in the page so screen readers announce what is added to them.
+ * Empty, one takes no grid row (no extra gap in its card); it is never display: none.
+ */
+.darwaza .live {
+  display: grid;
+  gap: 1rem;
+}
+
+.darwaza .live:empty {
+  position: absolute;
+}
+
+/* Messages */
+.darwaza .error,
+.darwaza .success,
+.darwaza .banner {
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+}
+
+.darwaza .error {
+  color: var(--dz-error);
+  font-weight: 600;
+  background: var(--dz-error-bg);
+  border-left: 4px solid var(--dz-error);
+}
+
+.darwaza .success {
+  color: var(--dz-success);
+  font-weight: 600;
+  background: var(--dz-success-bg);
+  border-left: 4px solid var(--dz-success);
+}
+
+.darwaza .banner {
+  color: var(--dz-banner-text);
+  font-size: 1rem;
+  background: var(--dz-banner-bg);
+  border: 1px solid var(--dz-banner-border);
+}
+
+/* Home */
+.darwaza .flat {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.darwaza .list {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.darwaza .list li {
+  padding: 0.625rem 0.75rem;
+  background: var(--dz-bg);
+  border-radius: 8px;
+}
+
+/* Guest pass */
+.darwaza .pass-guest {
+  font-size: 1.25rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.darwaza .token {
+  display: block;
+  padding: 0.75rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  word-break: break-all;
+  background: var(--dz-bg);
+  border: 1px dashed var(--dz-border-strong);
+  border-radius: 8px;
+}
+
+/* Wider screens */
+@media (min-width: 40rem) {
+  .darwaza .main {
+    padding-top: 2rem;
+  }
+
+  .darwaza h1 {
+    font-size: 2rem;
+  }
+
+  .darwaza .card {
+    padding: 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .darwaza .btn {
+    transition: none;
+  }
+}

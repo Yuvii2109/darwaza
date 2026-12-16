@@ -1,0 +1,29 @@
+{
+  "name": "@darwaza/api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Darwaza API: one Lambda behind an HTTP API, one DynamoDB table.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./lambda": "./src/lambda.ts",
+    "./db": "./src/db.ts",
+    "./constants": "./src/constants.ts",
+    "./ids": "./src/ids.ts",
+    "./disposable": "./src/disposable.ts",
+    "./seed": "./src/seed.ts",
+    "./local/memory-table": "./local/memory-table.ts",
+    "./local/http-adapter": "./local/http-adapter.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "node --test --test-reporter=spec \"test/**/*.test.ts\"",
+    "local": "node local/server.ts"
+  },
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "3.1185.0",
+    "@aws-sdk/lib-dynamodb": "3.1185.0",
+    "@aws-sdk/util-dynamodb": "3.996.9",
+    "disposable-email-domains": "1.0.62"
+  }
+}
